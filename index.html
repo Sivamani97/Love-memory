@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Forever ❤️</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet" />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Bootstrap (utilities only) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       AUDIO (hidden, autoplay loop)
+  ══════════════════════════════════════════ -->
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ══════════════════════════════════════════
+       CUSTOM CURSOR
+  ══════════════════════════════════════════ -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <canvas id="cursor-trail"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       MAIN THREE.JS CANVAS
+  ══════════════════════════════════════════ -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       LANDING SCENE
+  ══════════════════════════════════════════ -->
+  <section id="landing" class="scene-section">
+    <div class="landing-content">
+      <div class="stars-overlay"></div>
+      <h1 class="landing-title" id="title-ourstory">Our Story</h1>
+      <h2 class="landing-sub" id="title-forever">Our Forever</h2>
+      <p class="landing-date">Since the day our hearts met ✨</p>
+      <button class="enter-btn magnetic-btn" id="enter-btn">
+        <span class="btn-glow"></span>
+        <span class="btn-text">Enter Our World ❤️</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       MEMORY TUNNEL (transition)
+  ══════════════════════════════════════════ -->
+  <div id="tunnel-overlay" class="tunnel-overlay hidden">
+    <canvas id="tunnel-canvas"></canvas>
+    <div class="tunnel-text">
+      <span>Entering your memories…</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MAIN WORLD (revealed after Enter)
+  ══════════════════════════════════════════ -->
+  <div id="main-world" class="main-world hidden">
+
+    <!-- NAV -->
+    <nav class="love-nav">
+      <div class="nav-logo">❤️ Our World</div>
+      <div class="nav-links">
+        <a href="#section-meeting">First Meeting</a>
+        <a href="#section-gallery">Gallery</a>
+        <a href="#section-timeline">Journey</a>
+        <a href="#section-promises">Promises</a>
+        <a href="#section-future">Our Future</a>
+      </div>
+    </nav>
+
+    <!-- ──────────────────────────────────────
+         SECTION 1 – OUR FIRST MEETING
+    ────────────────────────────────────── -->
+    <section id="section-meeting" class="story-section">
+      <div class="section-sky">
+        <canvas id="sky-canvas"></canvas>
+      </div>
+      <div class="glass-container float-in">
+        <div class="section-label">Chapter I</div>
+        <h2 class="section-title">Our First Meeting</h2>
+        <div class="section-body">
+          <div class="crystal-frame" data-photo="photo1.jpg">
+            <div class="crystal-inner">
+              <img src="photo1.jpg" alt="First Meeting" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZjkwYjMiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNiNTZlZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI0OCIgZm9udC1mYW1pbHk9InNlcmlmIj7inaTvuI88L3RleHQ+PC9zdmc+'"/>
+              <div class="crystal-shine"></div>
+            </div>
+            <div class="crystal-reflection"></div>
+          </div>
+          <div class="memory-text glass-card">
+            <p class="memory-quote">"The moment I saw you, time forgot how to move."</p>
+            <p class="memory-body">Every love story begins with a single moment — a glance, a smile, a heartbeat that changed everything. This was ours.</p>
+            <div class="memory-date">📅 Replace with your date</div>
+          </div>
+        </div>
+        <div class="heart-divider">
+          <span class="h-heart">❤</span>
+          <span class="h-line"></span>
+          <span class="h-heart">❤</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────
+         SECTION 2 – BEAUTIFUL DAYS (Gallery)
+    ────────────────────────────────────── -->
+    <section id="section-gallery" class="story-section galaxy-section">
+      <div class="section-label">Chapter II</div>
+      <h2 class="section-title glow-title">Our Beautiful Days</h2>
+      <p class="section-subtitle">Every day with you is a memory I never want to forget</p>
+
+      <div class="polaroid-stage" id="polaroid-stage">
+        <!-- Polaroids injected by JS -->
+      </div>
+
+      <!-- Photo Popup -->
+      <div id="photo-popup" class="photo-popup hidden">
+        <div class="popup-backdrop"></div>
+        <div class="popup-content glass-card">
+          <button class="popup-close" id="popup-close">✕</button>
+          <img id="popup-img" src="" alt="" />
+          <div class="popup-particles" id="popup-particles"></div>
+          <p id="popup-caption" class="popup-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────
+         LOVE METER
+    ────────────────────────────────────── -->
+    <section id="section-lovemeter" class="story-section love-meter-section">
+      <div class="glass-container">
+        <div class="section-label">Measured in heartbeats</div>
+        <h2 class="section-title">How Much I Love You</h2>
+        <div class="love-meter-wrap">
+          <div class="meter-heart-3d" id="meter-heart">
+            <div class="heart-3d">❤</div>
+            <div class="heart-pulse-ring"></div>
+            <div class="heart-pulse-ring delay1"></div>
+            <div class="heart-pulse-ring delay2"></div>
+          </div>
+          <div class="meter-counter">
+            <span id="love-percent">0</span><span class="percent-sym">%</span>
+          </div>
+          <div class="meter-label" id="meter-label">Loading love…</div>
+          <div class="meter-bar-wrap">
+            <div class="meter-bar" id="meter-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────
+         SECTION 3 – TIMELINE JOURNEY
+    ────────────────────────────────────── -->
+    <section id="section-timeline" class="story-section timeline-section">
+      <div class="section-label">Chapter III</div>
+      <h2 class="section-title">Our Journey Together</h2>
+      <p class="section-subtitle">Every island is a memory. Every bridge is a promise.</p>
+
+      <div class="timeline-islands" id="timeline-islands">
+        <!-- Islands injected by JS -->
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────
+         SECTION 4 – VIDEO MEMORIES
+    ────────────────────────────────────── -->
+    <section id="section-videos" class="story-section video-section">
+      <div class="section-label">Chapter IV</div>
+      <h2 class="section-title">Moving Memories</h2>
+      <div class="video-gallery">
+        <div class="video-glass-frame" data-video="video1.mp4">
+          <div class="video-inner">
+            <video class="memory-video" src="video1.mp4" muted playsinline loop>
+              <source src="video1.mp4" type="video/mp4"/>
+            </video>
+            <div class="video-glow"></div>
+            <div class="video-reflection"></div>
+          </div>
+          <p class="video-caption">Our first adventure together 🌅</p>
+        </div>
+        <div class="video-glass-frame" data-video="video2.mp4">
+          <div class="video-inner">
+            <video class="memory-video" src="video2.mp4" muted playsinline loop>
+              <source src="video2.mp4" type="video/mp4"/>
+            </video>
+            <div class="video-glow"></div>
+            <div class="video-reflection"></div>
+          </div>
+          <p class="video-caption">Laughing till it hurt 😂❤️</p>
+        </div>
+        <div class="video-glass-frame" data-video="video3.mp4">
+          <div class="video-inner">
+            <video class="memory-video" src="video3.mp4" muted playsinline loop>
+              <source src="video3.mp4" type="video/mp4"/>
+            </video>
+            <div class="video-glow"></div>
+            <div class="video-reflection"></div>
+          </div>
+          <p class="video-caption">A moment I'll treasure forever ✨</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────
+         SECTION 5 – ADVENTURES
+    ────────────────────────────────────── -->
+    <section id="section-adventures" class="story-section adventures-section">
+      <div class="floating-island-bg"></div>
+      <div class="section-label">Chapter V</div>
+      <h2 class="section-title">Our Adventures</h2>
+      <div class="adventure-grid">
+        <div class="adventure-card glass-card float-card" style="--delay:0s">
+          <img src="photo4.jpg" alt="Adventure" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzRhMDc3MiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI1MCIgZm9udC1mYW1pbHk9InNlcmlmIj7wn5KYIDwvdGV4dD48L3N2Zz4='"/>
+          <div class="card-body-text">
+            <h4>Our Road Trip 🚗</h4>
+            <p>Windows down, music loud, hearts wide open.</p>
+          </div>
+        </div>
+        <div class="adventure-card glass-card float-card" style="--delay:0.3s">
+          <img src="photo5.jpg" alt="Adventure" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmNDU4YiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI1MCIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4y0PC90ZXh0Pjwvc3ZnPg=='"/>
+          <div class="card-body-text">
+            <h4>Dancing in Rain 🌧️</h4>
+            <p>You taught me every storm has its own music.</p>
+          </div>
+        </div>
+        <div class="adventure-card glass-card float-card" style="--delay:0.6s">
+          <img src="photo6.jpg" alt="Adventure" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzJiMGE0YSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI1MCIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4yaPC90ZXh0Pjwvc3ZnPg=='"/>
+          <div class="card-body-text">
+            <h4>Stargazing Night 🌟</h4>
+            <p>You pointed at a star and said "that one's ours."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────
+         SECTION 6 – OUR PROMISES
+    ────────────────────────────────────── -->
+    <section id="section-promises" class="story-section promises-section">
+      <div class="section-label">Chapter VI</div>
+      <h2 class="section-title glow-title">Our Promises</h2>
+      <p class="section-subtitle">Words I mean with every heartbeat</p>
+      <div class="promises-grid">
+        <div class="promise-card glass-card">
+          <div class="promise-icon">🌹</div>
+          <h4>I Promise to Choose You</h4>
+          <p>Every single day, in every possible way, I choose you — not because I have to, but because I want to.</p>
+        </div>
+        <div class="promise-card glass-card">
+          <div class="promise-icon">🌙</div>
+          <h4>I Promise to Stay</h4>
+          <p>Through every storm, every silence, every broken night — I will stay, and I will hold your hand.</p>
+        </div>
+        <div class="promise-card glass-card">
+          <div class="promise-icon">✨</div>
+          <h4>I Promise to Grow</h4>
+          <p>To grow with you, for you, because of you. You make me want to be better every single day.</p>
+        </div>
+        <div class="promise-card glass-card">
+          <div class="promise-icon">❤️</div>
+          <h4>I Promise Forever</h4>
+          <p>Not just today. Not just when it's easy. But always, in every universe, across every lifetime.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────
+         SECTION 7 – OUR FUTURE
+    ────────────────────────────────────── -->
+    <section id="section-future" class="story-section future-section">
+      <canvas id="galaxy-canvas"></canvas>
+      <div class="section-label">Chapter VII</div>
+      <h2 class="section-title glow-title">Our Future</h2>
+      <p class="section-subtitle">A galaxy built just for two</p>
+      <div class="future-grid">
+        <div class="future-planet" style="--color:#ff6eb4;--delay:0s">
+          <div class="planet-orb">🏠</div>
+          <p>Our Home</p>
+        </div>
+        <div class="future-planet" style="--color:#b56eff;--delay:0.4s">
+          <div class="planet-orb">👶</div>
+          <p>Our Family</p>
+        </div>
+        <div class="future-planet" style="--color:#ffd6e7;--delay:0.8s">
+          <div class="planet-orb">✈️</div>
+          <p>Our Travels</p>
+        </div>
+        <div class="future-planet" style="--color:#ff9de2;--delay:1.2s">
+          <div class="planet-orb">🌙</div>
+          <p>Our Nights</p>
+        </div>
+        <div class="future-planet" style="--color:#ffc0cb;--delay:1.6s">
+          <div class="planet-orb">📖</div>
+          <p>Our Story</p>
+        </div>
+      </div>
+
+      <div class="constellation-heart">
+        <svg viewBox="0 0 400 300" class="star-svg">
+          <path id="heart-constellation" d="M200,100 C200,60 160,40 130,60 C90,80 90,130 130,160 L200,220 L270,160 C310,130 310,80 270,60 C240,40 200,60 200,100Z" fill="none" stroke="rgba(255,182,193,0.4)" stroke-width="1"/>
+          <!-- Stars along path -->
+          <circle cx="200" cy="60" r="3" fill="#ffd6e7" class="star-dot"/>
+          <circle cx="130" cy="60" r="2.5" fill="#ff9de2" class="star-dot"/>
+          <circle cx="270" cy="60" r="2.5" fill="#ff9de2" class="star-dot"/>
+          <circle cx="90" cy="110" r="2" fill="#ffd6e7" class="star-dot"/>
+          <circle cx="310" cy="110" r="2" fill="#ffd6e7" class="star-dot"/>
+          <circle cx="200" cy="220" r="4" fill="#ff6eb4" class="star-dot"/>
+          <circle cx="155" cy="190" r="2" fill="#ffd6e7" class="star-dot"/>
+          <circle cx="245" cy="190" r="2" fill="#ffd6e7" class="star-dot"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────
+         ENDING SCENE
+    ────────────────────────────────────── -->
+    <section id="section-ending" class="story-section ending-section">
+      <canvas id="ending-stars"></canvas>
+      <div class="ending-content">
+        <div class="ending-hearts-rain" id="ending-hearts"></div>
+        <p class="ending-line-1 ending-text">"I would choose you in every universe."</p>
+        <p class="ending-line-2 ending-text">I love you forever ❤️</p>
+        <div class="ending-signature">— Always yours</div>
+        <button class="enter-btn magnetic-btn replay-btn" id="replay-btn">
+          <span class="btn-glow"></span>
+          <span class="btn-text">Replay Memories 🔁</span>
+        </button>
+      </div>
+    </section>
+
+  </div><!-- /main-world -->
+
+  <!-- Floating Hearts Layer (global) -->
+  <div id="floating-hearts-layer" class="floating-hearts-layer"></div>
+
+  <!-- Floating Roses Layer -->
+  <div id="floating-roses-layer" class="floating-roses-layer"></div>
+
+  <!-- Fireflies Layer -->
+  <canvas id="fireflies-canvas" class="fireflies-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
